@@ -1,0 +1,24 @@
+{
+  "name": "rp-engine",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Moteur de roleplay géré par IA — écriture collaborative au tour par tour (directeur → acteur).",
+  "workspaces": [
+    "packages/*",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,magenta \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "npm run dev --workspace @rp/server",
+    "dev:web": "npm run dev --workspace @rp/web",
+    "test": "npm run test --workspace @rp/engine",
+    "typecheck": "npm run typecheck --workspace @rp/engine && npm run typecheck --workspace @rp/server && npm run typecheck --workspace @rp/web"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9"
+  }
+}
